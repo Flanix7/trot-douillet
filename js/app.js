@@ -438,12 +438,32 @@ function promptUpdate(worker) {
   };
 }
 
+async function resolveApkVersion() {
+  if (window.TROT_APK_VERSION) return window.TROT_APK_VERSION;
+  const q = new URLSearchParams(location.search).get("apk");
+  if (q) {
+    window.TROT_APK_VERSION = q;
+    return q;
+  }
+  try {
+    if (window.Capacitor?.Plugins?.App) {
+      const info = await window.Capacitor.Plugins.App.getInfo();
+      if (info?.version) {
+        window.TROT_APK_VERSION = info.version;
+        return info.version;
+      }
+    }
+  } catch {}
+  return null;
+}
+
 async function checkApk() {
-  if (!window.TROT_APK_VERSION) return;
+  const ver = await resolveApkVersion();
+  if (!ver) return;
   try {
     const res = await fetch("./version.json?t=" + Date.now(), { cache: "no-store" });
     const info = await res.json();
-    if (cmpVer(window.TROT_APK_VERSION, info.minApkVersion) < 0) {
+    if (cmpVer(ver, info.minApkVersion) < 0) {
       $("#overlay-apk").classList.add("show");
     }
   } catch {}
