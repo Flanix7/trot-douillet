@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#FBF4E8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Trot Douillet" />
+  <meta name="description" content="Trot Douillet — le jeu des petits chevaux, tout doux et tout gratuit." />
+  <title>Trot Douillet</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icons/favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="screen-title" class="screen active">
+      <div class="logo-wrap" id="title-logo"></div>
+      <h1 class="wordmark">Trot <span>Douillet</span></h1>
+      <p class="tagline">Le jeu des petits chevaux, version câline.</p>
+      <div class="stack">
+        <button class="btn btn-primary" id="btn-play">Jouer</button>
+        <button class="btn btn-mint" id="btn-continue" hidden>Continuer la partie</button>
+        <button class="btn" id="btn-rules">Règles</button>
+        <button class="btn" id="btn-settings">Paramètres</button>
+      </div>
+      <p class="footer-meta">Flanix · tout est gratuit · v<span class="app-version">1.0.0</span></p>
+    </section>
+
+    <section id="screen-setup" class="screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back="title" aria-label="Retour">←</button>
+        <h2>Nouvelle partie</h2>
+      </div>
+      <div class="card">
+        <label class="field">Nombre de joueurs</label>
+        <div class="seg" id="count-seg">
+          <button data-n="2" class="on">2</button>
+          <button data-n="3">3</button>
+          <button data-n="4">4</button>
+        </div>
+      </div>
+      <div class="card" id="seats" style="margin-top:12px;flex:1;overflow:auto"></div>
+      <button class="btn btn-primary" id="btn-start" style="margin-top:14px">C'est parti !</button>
+    </section>
+
+    <section id="screen-game" class="screen">
+      <div class="hud">
+        <div class="turn-card">
+          <div class="dot" id="turn-dot"></div>
+          <div class="grow">
+            <div class="who" id="turn-who">Pêche</div>
+            <div class="msg" id="turn-msg">Lance le dé</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="btn-game-menu" aria-label="Menu">☰</button>
+      </div>
+      <div class="board-wrap" id="board"></div>
+      <div class="controls">
+        <div class="players-strip" id="strip"></div>
+        <button class="dice-btn ready" id="btn-dice">
+          <div class="die" id="die">
+            <div class="die-cube" id="die-cube">
+              <div class="face" data-n="1"><div class="pips"></div></div>
+              <div class="face" data-n="2"><div class="pips"></div></div>
+              <div class="face" data-n="3"><div class="pips"></div></div>
+              <div class="face" data-n="4"><div class="pips"></div></div>
+              <div class="face" data-n="5"><div class="pips"></div></div>
+              <div class="face" data-n="6"><div class="pips"></div></div>
+            </div>
+          </div>
+          <span id="dice-label">LANCER</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="screen-rules" class="screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back="title" aria-label="Retour">←</button>
+        <h2>Règles</h2>
+      </div>
+      <div class="panel rules" id="rules-panel"></div>
+    </section>
+
+    <section id="screen-settings" class="screen">
+      <div class="topbar">
+        <button class="icon-btn" data-back="title" aria-label="Retour">←</button>
+        <h2>Paramètres</h2>
+      </div>
+      <div class="panel">
+        <div class="switch-row">Musique <button class="switch on" id="sw-music" aria-label="Musique"><i></i></button></div>
+        <div class="switch-row">Effets sonores <button class="switch on" id="sw-sound" aria-label="Effets sonores"><i></i></button></div>
+        <div class="switch-row" style="border:0;display:block;padding-top:18px">
+          <div>Version</div>
+          <p class="muted" style="margin:6px 0 0">Trot Douillet <span class="app-version">1.0.0</span> · Flanix<br>Tout est gratuit, sans pub et sans achat.</p>
+        </div>
+        <button class="btn" id="btn-settings-rules" style="width:100%;margin-top:8px">Voir les règles</button>
+      </div>
+    </section>
+
+    <div class="overlay" id="overlay-pass">
+      <div class="sheet">
+        <h2 id="pass-title">Passe le téléphone</h2>
+        <p id="pass-msg" class="muted"></p>
+        <button class="btn btn-primary" id="btn-pass-ok" style="width:100%;margin-top:12px">C'est mon tour</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay-win">
+      <div class="confetti" id="confetti"></div>
+      <div class="sheet">
+        <div class="win-hero">🏆</div>
+        <h2 id="win-title">Victoire !</h2>
+        <p id="win-msg" class="muted"></p>
+        <button class="btn btn-primary" id="btn-again" style="width:100%;margin-top:12px">Rejouer</button>
+        <button class="btn" id="btn-win-home" style="width:100%;margin-top:10px">Accueil</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay-menu">
+      <div class="sheet" style="text-align:left">
+        <h2 style="text-align:center">Menu</h2>
+        <button class="btn" id="btn-menu-rules" style="width:100%">Règles</button>
+        <button class="btn" id="btn-menu-settings" style="width:100%;margin-top:8px">Paramètres</button>
+        <button class="btn" id="btn-menu-quit" style="width:100%;margin-top:8px">Quitter la partie</button>
+        <button class="btn btn-primary" id="btn-menu-close" style="width:100%;margin-top:12px">Retour au jeu</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay-apk">
+      <div class="sheet">
+        <h2>Nouvelle version de l'appli</h2>
+        <p class="muted">Une mise à jour de l'application Android est nécessaire pour continuer à jouer dans les meilleures conditions.</p>
+        <button class="btn btn-primary" id="btn-apk-ok" style="width:100%;margin-top:12px">D'accord</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">
+      <span id="toast-msg">Nouvelle version disponible</span>
+      <button id="toast-btn">Mettre à jour</button>
+    </div>
+  </div>
+  <script>
+    window.TROT_APK_VERSION = window.TROT_APK_VERSION || null;
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trot Douillet">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FBEFE2"/>
+        <stop offset="55%" stop-color="#F3D7C6"/>
+        <stop offset="100%" stop-color="#D9D0F0"/>
+      </linearGradient>
+      <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F0C4A8"/>
+        <stop offset="100%" stop-color="#E08B6E"/>
+      </linearGradient>
+      <linearGradient id="blanket" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#C9B6F2"/>
+        <stop offset="100%" stop-color="#8BA3E0"/>
+      </linearGradient>
+    </defs>
+    <rect width="512" height="512" rx="114" fill="url(#sky)"/>
+    <circle cx="400" cy="128" r="36" fill="#F6E7A8" opacity="0.9"/>
+    <ellipse cx="256" cy="430" rx="150" ry="28" fill="rgba(90,50,40,0.12)"/>
+    <!-- body -->
+    <ellipse cx="250" cy="310" rx="128" ry="90" fill="url(#coat)"/>
+    <!-- blanket -->
+    <path d="M160 270 Q250 230 350 275 Q360 320 250 345 Q145 318 160 270Z" fill="url(#blanket)"/>
+    <path d="M170 278 Q250 250 340 282" fill="none" stroke="#FBF4E8" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+    <!-- neck + head -->
+    <path d="M300 250 Q360 200 390 230 Q400 270 340 290 Q300 280 300 250Z" fill="url(#coat)"/>
+    <ellipse cx="400" cy="236" rx="52" ry="44" fill="url(#coat)"/>
+    <ellipse cx="444" cy="242" rx="22" ry="16" fill="#E08B6E"/>
+    <ellipse cx="456" cy="244" rx="7" ry="6" fill="#6B3E32"/>
+    <!-- ears -->
+    <path d="M368 200 L354 150 Q390 165 392 198Z" fill="#C45C52"/>
+    <path d="M398 196 L408 148 Q438 168 422 204Z" fill="#E08B6E" stroke="#C45C52" stroke-width="3"/>
+    <path d="M360 176 L348 200" fill="none" stroke="#8B4A40" stroke-width="4" stroke-linecap="round"/>
+    <!-- sleepy eyes -->
+    <path d="M392 228 Q406 236 420 228" fill="none" stroke="#2A201C" stroke-width="6" stroke-linecap="round"/>
+    <path d="M428 226 Q436 230 442 226" fill="none" stroke="#2A201C" stroke-width="5" stroke-linecap="round"/>
+    <path d="M400 222 Q406 214 416 220" fill="none" stroke="#2A201C" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="386" cy="246" rx="10" ry="6" fill="#F4A4A0" opacity="0.85"/>
+    <path d="M438 250 Q448 256 438 260" fill="none" stroke="#6B3E32" stroke-width="3" stroke-linecap="round"/>
+    <!-- front legs -->
+    <path d="M200 370 Q196 420 210 430 Q226 422 224 370" fill="#C45C52"/>
+    <path d="M260 375 Q258 426 274 434 Q290 424 286 372" fill="#C45C52"/>
+    <ellipse cx="214" cy="430" rx="16" ry="8" fill="#6B3E32"/>
+    <ellipse cx="278" cy="434" rx="16" ry="8" fill="#6B3E32"/>
+    <!-- tail -->
+    <path d="M130 300 Q70 250 80 330 Q100 360 150 340" fill="#C45C52"/>
+    <!-- tiny die -->
+    <g transform="translate(86 86) rotate(-12)">
+      <rect x="0" y="0" width="70" height="70" rx="14" fill="#FFF9F0" stroke="#C4A484" stroke-width="4"/>
+      <circle cx="20" cy="20" r="6" fill="#5B6FB3"/>
+      <circle cx="50" cy="20" r="6" fill="#5B6FB3"/>
+      <circle cx="35" cy="35" r="6" fill="#5B6FB3"/>
+      <circle cx="20" cy="50" r="6" fill="#5B6FB3"/>
+      <circle cx="50" cy="50" r="6" fill="#5B6FB3"/>
+    </g>
+  </svg>
